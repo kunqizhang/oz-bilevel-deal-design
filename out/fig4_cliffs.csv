@@ -1,0 +1,3 @@
+node,retail_cost,W_before,W_after
+Fixed node: parking + depot (no density lever),42.8571428519674,4.28929674536847,0
+Scalable node: TOD residential parcel,80.2429685272277,26.2352071508537,1.30736885714891

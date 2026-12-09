@@ -1,0 +1,94 @@
+==============================================================================
+1. Discounting identity used in (B.32) and (B.16)
+==============================================================================
+[PASS] sum_{t=1}^{T} delta^t = (1 - delta^T)/r   (T = 10)
+
+==============================================================================
+2. Payment costs and Proposition 2(i): equations (B.16) and (B.14)
+==============================================================================
+[PASS] a_P^OZ - a_P^c = tau_g (1 - T/T_L) delta^T
+[PASS] a_P^c = a_P^OZ when T_L = T
+[PASS] P^OZ - P^c decomposition (B.14)
+
+==============================================================================
+3. Proposition 2(ii): posted payment with one privately informed investor
+==============================================================================
+[PASS] First-order condition gives P* = (V0 + Bbar)/2
+[PASS] Second derivative R''(P) = -2/Bbar < 0
+[PASS] psi(P*) = (V0 + Bbar)/(2 Bbar)
+[PASS] R* = (V0 + Bbar)^2 / (4 Bbar)   (B.15)
+[PASS] (R* - V0)/Bbar = ((Bbar - V0)/(2 Bbar))^2   (B.19)
+    P* - V0 = (Bbar - V_0)/2  (nonnegative iff Bbar >= V0)
+[PASS] With z on [a, 1], the interior optimum is still (V0 + Bbar)/2
+[PASS] The interior optimum lies below V0 + a Bbar iff a > (Bbar - V0)/(2 Bbar)
+[PASS] Then the payment V0 + a Bbar is always accepted and captures the share a
+
+==============================================================================
+4. Proposition 2(iii): expected second-highest of n uniform draws (B.20)
+==============================================================================
+[PASS] E[z_(n-1:n)] = (n-1)/(n+1) for general n
+[PASS] E[z_(n-1:n)] at n = 2 equals 1/3
+[PASS] E[z_(n-1:n)] at n = 5 equals 2/3
+[PASS] E[z_(n-1:n)] at n = 10 equals 9/11
+[PASS] Density n(n-1)u^(n-2)(1-u) integrates to 1 (n = k + 2 >= 2)
+
+==============================================================================
+5. Proposition 3: compliance limit (B.21) and which limit binds
+==============================================================================
+[PASS] Property test slack = (0.7 + 0.3q)(kbar_C - kappa)
+[PASS] For q = 1, kbar_C - S = 0.7 (3K_Z/7 - K_N - S)
+[PASS] dF/dkappa = 1/(1-eta) - q   (B.23)
+    1/(1-eta) - q > 0 whenever eta > 0 and q <= 1, since 1/(1-eta) > 1.
+
+==============================================================================
+6. Proposition 4: dilution frontier (B.24)
+==============================================================================
+[PASS] Property slack = 0.3(K_Z+L) - (0.7-zeta)K   (B.26)
+[PASS] Property frontier K = 3(K_Z+L)/(7-10 zeta)
+[PASS] Income frontier K = Y_Z/((1-2 zeta) upsilon)
+
+==============================================================================
+7. Proposition 6: revenue shares, equations (B.28)-(B.31) and (B.27)
+==============================================================================
+[PASS] dB/ds = -tau_g delta^T V_T   (B.28)
+[PASS] dX^c/ds = -(1 - tau_g) V_T   (B.29)
+[PASS] dX^OZ/ds = -V_T
+[PASS] dPi^OZ/ds - dPi^c/ds = -tau_g delta^T V_T
+[PASS] dW^OZ/ds - dW^c/ds equals the form in (B.27)
+[PASS] Scaled (B.27) = -a_P^c V_T + (1 - T/T_L)|dPi^c/ds|
+[PASS] With T_L = T the scaled expression is -a_P^c V_T < 0
+
+==============================================================================
+8. Leverage, equation (B.32) (Section 4.6, Online Appendix B.9)
+==============================================================================
+[PASS] C[1 - r_d(1-tau_o)(1-delta^T)/r - delta^T] = C(1-delta^T)[1 - r_d(1-tau_o)/r]
+[PASS] dB_D/dlambda = -tau_g C [1 - (1-beta) delta^d]
+    (delta^d is written as deltaT here; the identity is the same.)
+
+==============================================================================
+9. Proposition 1: break-even yield decomposition (B.11)
+==============================================================================
+[PASS] Delta y = y_c - y^OZ = B_D/alpha_y + B_X/alpha_y   (B.11)
+
+==============================================================================
+10. Proposition 7: rural rules, equations (B.34)-(B.36)
+==============================================================================
+[PASS] dB_D/dbeta = tau_g E delta^d   (B.34)
+[PASS] B_D(beta_R) - B_D(beta_U) = tau_g E delta^d (beta_R - beta_U)
+
+==============================================================================
+11. Lemma 2: quadratic bound (B.9)-(B.10)
+==============================================================================
+[PASS] Bound B - (M/2)||dm||^2 = 0 at ||dm|| = sqrt(2B/M)
+
+==============================================================================
+12. Numerical values of the payment costs (calibration: r=9%, tau_o=30%,
+    tau_g=23.8%, T=10, T_L=99)
+==============================================================================
+    a_P^OZ (T_L = 99) = 0.9806   (paper: about 0.98)
+    a_P^c  (T_L = 99) = 0.8902   (paper: about 0.89)
+    a_P    (T_L = 10) = 0.8075   (paper: 0.81)
+
+==============================================================================
+Summary: 36 of 36 symbolic checks passed.
+==============================================================================
